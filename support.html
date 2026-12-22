@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UDC — Ultimate Data Center | Support &amp; Player Manual</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-alt: #161f30;
+      --border: rgba(56, 189, 248, 0.25);
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --gold: #fbbf24;
+      --green: #34d399;
+      --orange: #fb923c;
+      --red: #f87171;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #131d31 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 18px 72px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-links a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin-right: 14px;
+    }
+    .nav-links a:hover { text-decoration: underline; }
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .version-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 4.5vw, 32px);
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .notice {
+      margin-top: 14px;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #fde68a;
+    }
+    .lang-section {
+      margin-top: 24px;
+    }
+    .lang-heading {
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .section-card h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: #ffffff;
+    }
+    .section-card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .section-card li {
+      margin-bottom: 8px;
+      color: #d6e0ee;
+      font-size: 14.5px;
+    }
+    .section-card li:last-child { margin-bottom: 0; }
+    .contact-box {
+      background: var(--card-alt);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 24px;
+    }
+    .contact-box h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--green);
+    }
+    .contact-box a {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .hidden { display: none; }
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <nav class="nav-links">
+        <a href="index.html">← UDC</a>
+        <a href="privacy.html">Tietosuojaseloste / Privacy Policy</a>
+      </nav>
+      <div class="lang-bar" role="group" aria-label="Language selector">
+        <button class="lang-btn active" id="btn-both" onclick="setLang('both')">🌐 FI + EN</button>
+        <button class="lang-btn" id="btn-fi" onclick="setLang('fi')">🇫🇮 Suomi</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <header>
+      <span class="version-pill">UDC — Ultimate Data Center • v2.8.2 (Build 107)</span>
+      <h1>Tuki &amp; Virallinen Peliopas / Support &amp; Player Manual</h1>
+      <p class="lead">
+        Tämä sivu sisältää UDC:n (Ultimate Data Center) viimeisimmän iOS-version ohjeet sekä tukiyhteystiedot suomeksi ja englanniksi.<br>
+        This page contains the latest iOS Player Manual and support contact information for UDC — Ultimate Data Center in Finnish and English.
+      </p>
+      <div class="notice">
+        <strong>ℹ️ Huom / Note:</strong> UDC — Ultimate Data Center on peli, ei todellisen konesalin tekninen simulaatio. / UDC — Ultimate Data Center is a game, not a real-world data center simulation.
+      </div>
+    </header>
+
+    <!-- FINNISH MANUAL -->
+    <section id="sec-fi" class="lang-section" lang="fi">
+      <h2 class="lang-heading">🇫🇮 Virallinen peliopas (Suomi) — v2.8.2 (Build 107)</h2>
+
+      <article class="section-card">
+        <h2>1. Tavoite &amp; 30 tason kampanja</h2>
+        <ul>
+          <li>Rakenna, kalusta, sähköistä ja auditoi 24 palvelinräkin suojattu konesali (1008U kokonaiskapasiteetti) 30 tason jatkuvassa kampanjassa.</li>
+          <li>Kaikki 3 salia ovat käytössä heti tasolta 1: <strong>Sali 1 (TL3-A: A1-1…A2-4)</strong>, <strong>Sali 2 (Turvaholvi TL2-XS: XS1-1…XS2-4)</strong> ja <strong>Sali 3 (TL3-B: B1-1…B2-4)</strong>.</li>
+          <li>Aiemmilla tasoilla sijoitetut räkit ja asennetut laitteet säilyvät tuotannossa seuraaville tasoille.</li>
+          <li>Tason läpäisy vaatii: 100 % tason laitteista asennettuna ja A+B+LAN-virroissa, Konesalivyöhyke 100 % ja Turvaholvi (XS) 100 % — sekä tietyillä tasoilla myös UPS-syöttötestin ja Service Desk -tikettien suorittamisen.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>2. Ohjaus, kamera &amp; minikartta</h2>
+        <ul>
+          <li>Napauta mitä tahansa lattiaruutua tai kohdetta kävelläksesi sinne A*-reitinhaulla ja toimiaksesi kohteen kanssa — tai ota käyttöön valinnainen pyöreä <strong>ohjausympyrä (peukalo-ohjain)</strong> pelin aloituksesta, taukotilasta tai asetuksista (siirtää pyöreän minikartan alaoikealle; räkkejä, kahvikonetta, vesipistettä, WC:itä, vartijan tiskiä ja UPS-laitteita voi käyttää myös suoraan peukalo-ohjaimella työntämällä).</li>
+          <li>Napauta yläreunan keltaista <strong>TEHTÄVÄ-banneria (🎯)</strong> kohdistaaksesi kameran suoraan seuraavaan tehtäväkohteeseen — bannerin voi myös tiivistää <code>⌃</code>-napista kompaktiksi pilliksi, ja kun 2+ tehtävää on yhtä aikaa auki, listanapista (<code>☰</code>) voit valita ja kiinnittää (<code>📌</code>) haluamasi aktiivisen tehtävän (esim. RMA ennen UPS-testiä). Keskikäytävän valaistut piktogrammikyltit ohjaavat kohti lastauslaituria, odotustilaa/uloskäyntiä ja UPS-tiloja.</li>
+          <li>Zoomaa nipistämällä tai + / − painikkeilla (40–200 %). Loitonnettaessa (&lt; 75 %) räkkikyltit tiivistyvät automaattisesti pelkkään räkkikoodiin. Napauta prosenttilukua palauttaaksesi 100 % oletuszoomin.</li>
+          <li>Käytä alapalkin huonepikanappeja (Laituri, Tauko, TL3-A, TL2-XS, TL3-B) — 1. napautus kohdistaa kameran tilaan ja 2. napautus kävelyttää hahmon sinne — tai napauta suoraan minikarttaa (näyttää myös WC:iden vapaustilan ja ylikuumenevat räkit) tai räkkikarttaa.</li>
+          <li>Pelin voi tauottaa milloin tahansa yläpalkista, ja edistyminen tallentuu sekä automaattisesti että Tallenna-napista. Yläpalkin <strong>Logi</strong>-painikkeesta näet koko vuoron tapahtumat ja hahmojen puhekuplat (peli taukoaa lokia lukiessa). Asetuksista (⚙️) voit säätää äänet (mukana konesalien huonekohtainen tuuletinhumina), värinäpalautteen (Haptics, toimii myös äänettömällä), peukalo-ohjaimen, <strong>Tiivis HUD</strong> -tilan, <strong>UDC Urakirjan</strong> sekä avattavan 4-kanavaisen <strong>Keskusradion</strong> (CH1 Liquid Drum &amp; Bass, CH2 Ambient Chill, CH3 Konesali-Samba, CH4 Bunkkeri Dub Techno).</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>3. Logistiikka &amp; kuljetusvälineet</h2>
+        <ul>
+          <li><strong>Pumppukärryt:</strong> Tarvitaan raskaiden 42U-räkkien siirtämiseen lastauslaiturilta oikealle merkitylle räkkipaikalle (esim. A1-1 tai XS1-1). Pumppu- ja työntökärryt täytyy jättää WC:n ulkopuolelle.</li>
+          <li><strong>ESD-työntökärryt:</strong> Kuljettaa enintään 4 ICT-laitetta kerrallaan. Tasolla 20 pomo hankkii laiturille <strong>järeän ESD-kärryn (8 ICT-laitetta kerralla)</strong>, joka korvaa vanhan 4 laitteen kärryn. Punainen irrotusnappi jättää ICT-laitteet kärryn kyytiin (keltainen purkaa lattialle). Työturvallisuussyistä ICT-laitteita ei saa kantaa käsissä.</li>
+          <li><strong>Kärryn sisältölistaus:</strong> Napauta alapalkissa kyydissä olevaa laitetta tai laukkukuvaketta avataksesi listan kaikista kärryssä olevista laitteista (asiakaskoodi, U-koko, teho, sopivat räkit sekä yksittäisen laitteen pudotus). Keltainen alas-nuoli pudottaa päällimmäisen laitteen suoraan lattialle.</li>
+          <li><strong>Pahvilaatikot:</strong> Kävele tai napauta laatikkoa laiturilla purkaaksesi sen välittömästi — pahvit siirtyvät rullakkoon ja siivoaja kierrättää ne.</li>
+          <li>Toimitukset saapuvat laiturille luolapeikkojen kantamina vaihtelevassa alle 10 sekunnin tahdissa (räkit, pahvilaatikot ja RMA-varaosapowerit); Toimitukset-ikkuna näyttää aina vain nykyisen tason lähetykset.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>4. 8 asiakasta, 30 laitetta &amp; 42U-räkitys</h2>
+        <ul>
+          <li>Jokaisella 8 asiakkaalla on yksilöllinen 5-numeroinen asiakasnumero (#10482–#80650) ja värikoodi. Laitteen saa asentaa mihin tahansa kyseisen asiakkaan yhteensopivaan räkkiin.</li>
+          <li>30 fiktiivistä konesalilaitetta (1U–10U, 25 W – 10.8 kW): kytkimet, palomuurit, kuormantasaimet, HSM, atomikello, 4U 8×GPU-palvelimet, 10U/7U blade-kehikot, LTO-9 nauhakirjastot ja 8U ydinkytkimet.</li>
+          <li>4 erikoisräkkiluokkaa: GPU-Tehoräkki, Blade-räkki, Nauha-arkistoräkki ja Optinen runkoräkki — niihin sopivat vain oman erikoisluokkansa laitteet.</li>
+          <li>42U-räkkinäkymässä kytke ensin räkin PDU-A, PDU-B ja runkokuitu, asenna laitteet työntökärrystä vapaisiin U-paikkoihin ja kytke jokaiselle laitteelle A-syöttö, B-syöttö ja LAN. Voit antaa räkille myös vapaaehtoisen oman nimen (max 10 merkkiä) paikalleen laskiessa tai räkkinäkymän kynäikonista. Räkin yläreunan keltainen lamppu kertoo keskeneräisestä kytkennästä ja punainen lamppu viasta tai ylikuormasta; kun kaikki on kunnossa, merkkivaloa ei pala.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>5. 3×32A A+B -sähköt, UPS-testit &amp; generaattorit</h2>
+        <ul>
+          <li>Jokaisen räkin 2N-redundantti sähkösyöttö on 3×32A A + 3×32A B (maksimikuorma <strong>22.1 kW / 22 080 W</strong> per räkki). Ylikuormitus laukaisee räkin sulakkeet, koko räkki pimenee (tuntuva pistevähennys), jokaisesta sammuneesta laitteesta tulee vihainen Service Desk -tiketti ja joudut poistamaan ylikuorman sekä kytkemään kaikki laitteet yksitellen takaisin A+B-virtoihin.</li>
+          <li>UPS-A ja UPS-B akustoineen sekä vastapäiset varavoimageneraattorit (GEN-A / GEN-B) pitävät räkit ja ICT-laitteet katkeamattomasti virroissa myös syöttökatkojen aikana.</li>
+          <li>Tasoilla 8, 11, 14, 17, 20, 23, 26 ja 29 tason läpäisy vaatii UPS-syöttötestin: katkaise pyydetty Syöttö A tai B asetuksista (⚙️) ja käy sähkömiehen kanssa kyseisessä UPS-laitetilassa. Sähkömies tarkistaa testin jälkeen myös varavoimageneraattorin.</li>
+          <li>Auditointinäkymästä näet aina suoraan, onko tason UPS-katkotesti vielä kesken vai suoritettu.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>6. Service Desk -tiketit, nopeusbonukset &amp; vahinkokatkot</h2>
+        <ul>
+          <li>Service Desk valvoo asiakkaiden yhteyksiä heti tasolta 1 alkaen (yläpalkin SD-lipuke ilmestyy näkyviin heti kun tiketti tai vahinkokatko on auki). Virroitetun tuotantolaitteen A+B-syöttöjen, LAN-kaapelin, koko räkin runkolinkin tai elävän laitteen irrottaminen tuo pienen valvontaviiveen jälkeen vihaisen hälytyksen (pistevähennys), ellei yhteyttä palauteta ajoissa.</li>
+          <li>Tasoilta 12–24 alkaen tason läpäisyyn tulee 1 satunnainen Service Desk -tiketti per taso, ja tasoilla 25–30 jopa 2 tikettiä per taso.</li>
+          <li>Tiketissä kerrotaan tarkka räkkitunnus (esim. A1-2) ja U-paikka (esim. U14) jumiutuneelle laitteelle: käy irrottamassa kyseisen laitteen A- ja B-syöttö hetkeksi ja kytke ne sitten takaisin päälle.</li>
+          <li>Kun molemmat syötöt on palautettu, tiketti kuittaantuu bonuspisteillä. <strong>Nopea hoito (≤ 20 s)</strong> palkitaan lisäbonuksella, kun taas <strong>yli 20 s</strong> auki oleva tiketti kerryttää jatkuvasti miinuspisteitä.</li>
+          <li><strong>Service Desk -huijaustiketit (Taso 17+, max 1/taso):</strong> Osa tiketeistä on sosiaalisen manipuloinnin huijauksia. Raportoi epäilyttävät tiketit napilla <strong>Raportoi huijaus (SOC)</strong> saadaksesi bonuspisteitä (nopeasta reagoinnista lisäbonus) — oikean tiketin virheellinen raportointi tai huijaustiketin laitteen sammuttaminen vähentää pisteitä.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>7. Turvallisuusprotokolla, auditointi &amp; vieraat</h2>
+        <ul>
+          <li>Konesalivyöhyke (Sali 1 &amp; Sali 3) ja Turvaholvi (Sali 2 / #50002 XS) auditoidaan erikseen yläpalkin <strong>SEC%</strong>-näkymässä — kun kaikki vaatimukset ovat 100 %, yläpalkkiin ilmestyy sykkivä <strong>LÄPÄISE TASO</strong> -painike.</li>
+          <li>Tarkista keskikäytävän CCTV-kameravalvontapääte, pidä räkkien ovet lukittuina (partioiva turvallisuushenkilö huomaa avoimet ovet, ja vieraan vieminen auki jääneelle räkille tuo sakkopisteitä kunnes ovi lukitaan ensin) ja noudata puhdastilasääntöä pitämällä pahvit poissa konesaleista. Tasolta 6 alkaen yksittäinen vieras (<strong>10 %</strong> tasolla 6, kasvaen <strong>20 %</strong>:iin tasolla 30) voi tuoda omat SFP-/kuitu- tai muut ICT-tarvikkeensa pienessä pahvipaketissa ja mainita siitä saapuessaan — huomaa pahvilaatikko ja vie vieras ensin lastauslaiturin pahvirullakolle purkamaan pahvit (bonuspisteitä) ennen konesaliin menoa (pahvien vienti saliin tuo sakkopisteitä).</li>
+          <li><strong>Taukotilan &amp; UPS-tilojen laitekielto (OPSEC):</strong> Älä vie 42U-räkkejä tai ICT-laitteita (kärryissä tai lattialla) taukotilaan tai UPS-A/B-laitetiloihin — jos partioiva turvallisuushenkilö havaitsee ne, hän vähentää pisteitä kunnes laitteet viedään pois.</li>
+          <li>19 fiktiivistä asiantuntijavierasta saapuu taukotilaan: nouda vieras nopeasti (nopeasta noudosta saa lisäpisteitä; <strong>yli 20 s</strong> odotuksesta kertyy jatkuvasti miinuspisteitä), saata hänet oikealle virroitetulle asiakasräkille, pysy salissa työn ajan ja saata hänet lopuksi takaisin taukotilaan vartijalle.</li>
+          <li>Voit tarvittaessa keskeyttää saaton viemällä vieraan hetkeksi taukotilaan (esim. kiireellisen tiketin tai UPS-testin ajaksi) ja jatkaa saattoa myöhemmin.</li>
+          <li><strong>Yllättävä VIP-auditointi (Taso 5+):</strong> Tasolla 5 VIP-auditoija saapuu varmasti ~30 s kohdalla ja tasoilla 6–30 satunnaisesti (40 % / taso). Nouda VIP taukotilasta ja saata hänet kohderäkille, jossa auditoija tarkastaa räkin kohta kohdalta — voit tarvittaessa keskeyttää myös VIP-saaton taukotilaan (<strong>Jätä taukotilaan</strong>) esim. laiterikon korjaamiseksi. Täydellinen räkki (ovi lukossa, runkolinkki, A+B+LAN, asiakkaan laitteet asennettuna, ei ylikuormaa eikä oikosulkua) tuo ison bonuksen (nopeasta noudosta lisäbonus), kun taas rikkinäinen laite, savuava räkki salissa, palanut A/B-sulake tai auditoijan poistuminen (80 s odotuksen jälkeen) tuo tuntuvan pistevähennyksen. Saata VIP tarkastuksen jälkeen takaisin taukotilan ulko-ovelle.</li>
+          <li><strong>Tason 30 loppuhuipennus — Toimitusjohtajan suurtarkastus (CEO Grand Inspection):</strong> Kun kaikki tason 30 räkit ja laitteet ovat kunnossa ja verkossa, toimitusjohtaja saapuu aulaan. Käy tervehtimässä häntä, minkä jälkeen hän kiertää itsenäisesti kaikki 24 räkkiä läpi (10 s / räkki). Pidä kaikki räkit ehjinä ja savuttomina koko kierroksen ajan ansaitaksesi ison <strong>+10 000 p</strong> täydellisen tarkastuksen bonuksen!</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>8. Taukotila, hahmot, loppuhuipennus &amp; High Score</h2>
+        <ul>
+          <li>Odotushuoneen <strong>LaFvia-espressokone</strong> antaa 2 minuutin boostin (+50 % kävelynopeus + bonuspisteitä): 1. minuutin ajan räkkinäkymässä aktivoituu <strong>Mokka Voima</strong> -pikaräkitysnappi (räkittää sopivat laitteet vapaisiin paikkoihin + kytkee A+B+LAN yhdellä napilla!), 2. minuutin jatkuu pelkkä +50 % vauhti — ja boostin jälkeen iskee vessahätä (pakollinen WC-käynti ennen konesaleihin tai laiturille paluuta). Jos juot <strong>3+ kuppia samalla tasolla</strong>, saat kahvitärinät ja laitteita voi pudota ESD-kärrystä lattialle (laskuri nollautuu joka tasolla)!</li>
+          <li>Taukotilassa on kaksi unisex-WC:tä (vihreä = vapaa, punainen = varattu), lähdevesipiste sekä pohjoisseinällä klikattava <strong>UDC Työn Sankarit</strong> -kunniaplakaatti. Myös vieraat käyvät WC:issä välillä sekä kesken asennuksen että taukotilassa odottaessaan — varattuun WC:hen ryntääminen suututtaa vieraan ja tuo pistevähennyksen!</li>
+          <li>Asetusten <strong>Hahmo &amp; vaatteet</strong> -näkymässä voit muokata hahmoasi (Perusliivi, UDC-liivi, Napatanssiasu) tai vaihtaa erikoishahmoon (Tiikeri, Häkkeri, Pedro, Peikko, Samurai).</li>
+          <li>Tason läpäisystä saa peruspisteet, jyrkän aikabonuksen, <strong>Virheetön vuoro</strong> -bonuksen (0 sakkoa tasolla) sekä <strong>+30 % manuaalibonuksen</strong>, jos käytät tasossa enintään 5 pikalinkkiä (lisäksi manuaaliset haut ja saatot palkitaan pienillä lisäbonuksilla). Vakavat virheet voivat pudottaa pistemäärän myös miinukselle. Koko 30 tason kampanjan läpäisy avaa <strong>loppuhuipennuksen</strong> (räkkikohtaiset teho- ja laitekäyrät tasoilta 1–30 sekä kaikkien 24 räkin 42U-tarkastelu), loputtoman <strong>∞ Päivystysvuoron</strong> (oma selviytymislaskuri ja päivystysennätys; kampanjapisteet lukittu) sekä uuden <strong>🔥 Hardcore-tilan (NG+)</strong> (ei pikalinkkejä, tiukemmat 13 s / 55 s vasteajat, isommat nopeusbonukset ja <code>🔥HC</code>-tunnus Top 10 -listalla). Asetusten <strong>UDC Urakirjasta</strong> näet kaikki kampanjatilastosi (kävelty matka, espressot, WC-käynnit, huipputeho, phishingit, RMA-korjaukset, virheetön tasoputki). Tulokset kirjataan oletuksena globaalille <strong>Apple Game Center Top 10</strong> -listalle (mukana <strong>6 Game Center -saavutusta</strong>, peliversio ja päivämäärä), ja voit vaihtaa myös paikalliseen Top 10 -listaan.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>9. Laiterikot (PSU-oikosulku) &amp; RMA-huoltopöytä (Taso 4+)</h2>
+        <ul>
+          <li>Tasolta 4 alkaen yksittäisen verkossa olevan ICT-laitteen virtalähde voi satunnaisesti mennä oikosulkuun (todennäköisyys kasvaa salien täyttyessä; ei koskaan tavallisen vieraan kohderäkissä, mutta voi tapahtua VIP-auditoijan kohderäkissä).</li>
+          <li>Oikosulun hetkellä räkistä tulee <strong>sähkövälähdys + kipinäpuffahdus</strong>, räkki jää savuamaan ja joko räkin <strong>A- tai B-sulake laukeaa</strong>. Jos saman räkin toinen laite polttaa myös toisen syötön ennen sulakkeen kuittausta (kaksoisvika), koko räkki pimenee ja muista laitteista syntyy vihaisia katkohälytyksiä.</li>
+          <li><strong>Korjausprosessi:</strong> Irrota rikkinäinen laite <strong>ESD-työntökärryyn</strong> (savuaminen lakkaa; kärrylistassa lukee <code>🔥 RIKKI</code>), kuittaa räkin A/B-sulake takaisin päälle ja vie laite lastauslaiturin <strong>RMA-huoltopöydälle</strong>.</li>
+          <li><strong>Varaosapowerin vaihto &amp; takaisinräkitys:</strong> Laiturille saapuu hetken kuluttua (8–14 s) varaosapoweripaketti — <strong>2000W palvelinpoweri</strong> palvelimille/GPU/tallennuslaitteille tai <strong>450W verkkolaitepoweri</strong> kytkimille/palomuureille/reitittimille. Avaa paketti, tuo poweri RMA-pöydälle asentamaan se laitteeseen, nouda korjattu laite työntökärryllä ja räkitä se takaisin yhteensopivaan räkkiin sekä kytke <strong>A + B + LAN</strong> kiinni — jokaisesta vaiheesta palkitaan bonuspisteillä! Varo viemästä vieraita tai VIP-auditoijaa savuavan räkin saliin, ja hoida savuava räkki ennen kuin partioiva turvallisuushenkilö huomaa sen (sakkopisteitä!).</li>
+          <li><strong>Loppupelin erikoistapahtumat (Taso 20+):</strong> Tasolta 20 alkaen GPU-räkeissä voi laueta <strong>CDU-nestejäähdytyshälytys</strong> (ilmaa ja kuittaa kierto räkkinäkymästä), tasolta 23 alkaen voi iskeä <strong>yllättävä sähköverkkokatko</strong> (valot himmenevät 5 s varavalaistukselle — kuittaa UPS-syöttö UPS-tilassa), ja tasolta 25 alkaen voi tulla <strong>Hot-Swap-laitepäivitys</strong> (irrota vanha laite RMA-pöydälle ja asenna korvaava laite tilalle).</li>
+        </ul>
+      </article>
+
+      <div class="contact-box">
+        <h2>📬 Tuki &amp; palaute (Suomi)</h2>
+        <p style="margin:0;">
+          Jos kohtaat ongelman pelissä, haluat antaa palautetta tai kysyä peliin liittyvistä asioista, voit avata tukipyynnön GitHubissa:
+          <a href="https://github.com/treefallsforest/udc-support/issues" target="_blank" rel="noopener">GitHub Support Issues →</a><br>
+          <span style="color:#94a3b8;font-size:13px;">Suora tukisähköpostiosoite löytyy myös sovelluksen sisältä (Asetukset → Ohjeet → Tietosuoja). Mainitse viestissä laitemallisi, iOS-versio ja peliversio (Asetukset → Versiotiedot).</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ENGLISH MANUAL -->
+    <section id="sec-en" class="lang-section" lang="en">
+      <h2 class="lang-heading">🇬🇧 Official Player Manual (English) — v2.8.2 (Build 107)</h2>
+
+      <article class="section-card">
+        <h2>1. Mission &amp; 30-Level Campaign</h2>
+        <ul>
+          <li>Build, rack, power, and audit a 24-cabinet hardened data center (1008U total capacity) across a continuous 30-level campaign.</li>
+          <li>All 3 halls are open from Level 1: <strong>Hall 1 (TL3-A: A1-1…A2-4)</strong>, <strong>Hall 2 (High-Security Vault TL2-XS: XS1-1…XS2-4)</strong>, and <strong>Hall 3 (TL3-B: B1-1…B2-4)</strong>.</li>
+          <li>Previously deployed racks and mounted hardware persist across levels as the facility scales up.</li>
+          <li>Passing a level requires: 100% of level hardware mounted &amp; online on A+B+LAN, Data Hall Zone 100%, High-Security Vault (XS) 100% — plus any required UPS outage drills and Service Desk tickets on higher levels.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>2. Controls, Camera &amp; Mini-Map</h2>
+        <ul>
+          <li>Tap any floor tile or object to walk there automatically using A* pathfinding and interact on arrival — or enable the optional circular <strong>Thumbstick Control</strong> from startup, pause, or Settings (moves the round mini-map to bottom-right; push directly into dock racks, hall racks, coffee bar, water cooler, WCs, guard desk, or UPS units to interact while tap-to-move and mini-map remain active).</li>
+          <li>Tap the yellow top <strong>OBJECTIVE banner (🎯)</strong> to pan the camera straight to your next mission target — you can also collapse it into a compact pill via <code>⌃</code>, and whenever 2+ tasks overlap, tap the list button (<code>☰</code>) to pin (<code>📌</code>) the active task you want to focus on (e.g. RMA before a UPS drill). Illuminated corridor pictogram signs point toward the Loading Dock, Lounge/Exit, and UPS/Power rooms.</li>
+          <li>Zoom via pinch gestures or the + / − buttons (40%–200%). Below 75% zoom, rack labels automatically compact to rack codes. Tap the zoom percentage to reset to 100%.</li>
+          <li>Use the bottom room quick-nav buttons (Dock, Lounge, TL3-A, TL2-XS, TL3-B) — 1st tap previews the room, 2nd tap walks there — or tap the mini-map (also displays WC vacancy and overheating rack alerts) or Facility Rack Map to navigate rapidly.</li>
+          <li>Pause anytime from the top bar; progress is saved both automatically and via the manual Save button. Tap the top bar <strong>Log</strong> button to review shift events and character speech bubbles (the game auto-pauses while reading). In Settings (⚙️), toggle Sound (including room-aware data hall cooling fan ambience), Haptics (works even while muted), Thumbstick, <strong>Compact (Zen) HUD</strong>, <strong>UDC Career Stats</strong>, and the collapsible 4-channel <strong>PA Radio</strong> (CH1 Liquid Drum &amp; Bass, CH2 Ambient Chill, CH3 Data-Center Samba, CH4 Bunker Dub Techno).</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>3. Logistics &amp; Transport Vehicles</h2>
+        <ul>
+          <li><strong>Pallet Jack:</strong> Required to haul heavy 42U cabinets from the loading dock to their designated floor slot (e.g., A1-1 or XS1-1). Pallet jacks and push carts must be parked outside restrooms.</li>
+          <li><strong>ESD Push Cart:</strong> Safely carries up to 4 ICT devices at once. At Level 20, the boss upgrades the dock with a <strong>heavy-duty ESD cart (8 ICT devices at once)</strong>, replacing the old 4-device cart. The red dismount button keeps ICT hardware on board (use the yellow button to unload to the floor). Carrying ICT hardware by hand is prohibited for safety.</li>
+          <li><strong>Cart Contents List:</strong> Tap any carried device chip or the bag icon in the bottom dock to open a full list of all loaded items (customer ID, U-height, power draw, compatible racks, and per-item drop). The yellow down-arrow drops the top item directly onto the floor.</li>
+          <li><strong>Freight Cartons:</strong> Step on or tap a box at the dock to unbox immediately — cardboard goes to the roll cage for the janitor to empty.</li>
+          <li>Shipments (racks, freight cartons, and RMA spare PSUs) are carried onto the loading dock by friendly cave trolls at a varied sub-10s cadence; the Delivery Manifest shows only the current level's incoming shipments.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>4. 8 Tenants, 30 Devices &amp; 42U Racking</h2>
+        <ul>
+          <li>Each of the 8 tenants has a unique 5-digit customer ID (#10482–#80650) and color code. Devices can be mounted into any compatible rack belonging to that tenant.</li>
+          <li>30 fictional ICT devices (1U–10U, 25 W – 10.8 kW): switches, firewalls, load balancers, HSMs, NTP clocks, 4U 8×GPU supernodes, 10U/7U blade enclosures, LTO-9 tape libraries, and 8U core switches.</li>
+          <li>4 specialty rack classes: High-Density GPU, Blade Enclosure, Tape Archive, and Optical Core — accepting only matching specialty hardware.</li>
+          <li>In the 42U rack view, connect PDU-A, PDU-B, and the fiber trunk first, mount devices from your push cart into free U-slots, and enable Feed A, Feed B, and LAN on each device. You can also give any cabinet an optional custom name (up to 10 characters) when placing it or via the pencil icon in Rack Detail. A yellow top lamp indicates incomplete wiring and a red lamp indicates a fault or overload; when everything is healthy, no warning lamp is lit.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>5. 3×32A A+B Power, UPS Drills &amp; Generators</h2>
+        <ul>
+          <li>Every cabinet has 2N redundant 3×32A A + 3×32A B feeds (<strong>22.1 kW / 22,080 W</strong> max load per rack). Exceeding 22.1 kW trips the rack breakers, plunging the entire rack dark (heavy point penalty) with angry Service Desk tickets for every device until you remove the overload and manually switch A+B back ON for each device.</li>
+          <li>UPS-A and UPS-B battery banks plus the opposite backup generators (GEN-A / GEN-B) keep racks and ICT hardware seamlessly powered during grid outages.</li>
+          <li>On Levels 8, 11, 14, 17, 20, 23, 26, and 29, passing the level requires a UPS outage drill: cut the requested Feed A or B from Settings (⚙️) and meet the Electrician in the matching UPS room. Afterward, the Electrician inspects the backup generator.</li>
+          <li>The Audit screen always clearly shows whether the level's UPS outage drill is pending or completed.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>6. Service Desk Tickets, Speed Bonuses &amp; Accidental Outages</h2>
+        <ul>
+          <li>Service Desk monitors customer uptime from Level 1 onward (the top bar SD chip appears whenever a ticket or outage is active). Unplugging A+B power, LAN, the rack fiber trunk, or removing a live online device triggers an angry customer alert (point penalty) after a short monitoring delay unless restored in time.</li>
+          <li>From Levels 12–24, passing each level includes 1 random Service Desk power-cycle ticket, scaling up to 2 tickets per level on Levels 25–30.</li>
+          <li>Each ticket specifies the exact rack code (e.g. A1-2) and U-slot (e.g. U14) of a frozen device: open that rack, unplug both Feed A and Feed B on that device, then plug them back in.</li>
+          <li>Once re-energized, the ticket resolves for bonus points. <strong>Fast resolution (≤ 20s)</strong> awards an extra speed bonus, while leaving a ticket open <strong>over 20s</strong> incurs ongoing point penalties.</li>
+          <li><strong>Service Desk Phishing Tickets (Level 17+, max 1/level):</strong> Some tickets are social-engineering scams. Report suspicious tickets via <strong>Report Phishing (SOC)</strong> to earn bonus points (plus a speed bonus) — false alarms on genuine tickets or powering down a scam target deduct points.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>7. Security Protocol, Audits &amp; Visitors</h2>
+        <ul>
+          <li>Data Hall Zone (Hall 1 &amp; Hall 3) and High-Security Vault (Hall 2 / #50002 XS) are audited separately in the top bar <strong>SEC%</strong> view — once all level objectives reach 100%, a pulsing <strong>FINISH LEVEL</strong> button appears in the top bar.</li>
+          <li>Inspect the corridor CCTV station, keep cabinet doors locked (the patrolling Security Officer spots open doors, and escorting a visitor to an unlocked rack incurs a point penalty until locked first), and enforce Clean-Room Policy by keeping cardboard out of data halls. From Level 6 onward, a visitor (<strong>10%</strong> on Level 6, scaling up to <strong>20%</strong> on Level 30) may carry their own SFP/fiber or ICT spare parts in a small cardboard parcel and mention it on arrival — spot the box and lead them to the loading dock roll cage to unbox first (bonus points) before entering a data hall (bringing cardboard into a hall incurs a point penalty).</li>
+          <li><strong>Lounge &amp; UPS Room Hardware Ban (OPSEC):</strong> Never bring 42U racks or ICT hardware (on carts or on the floor) into the lounge or UPS-A/B plant rooms — if the patrolling Security Officer spots them, she deducts points until removed.</li>
+          <li>19 fictional audit specialists arrive in the lounge: collect each guest promptly (fast pickup awards bonus points; waiting <strong>over 20s</strong> incurs ongoing point penalties), escort them to their energized target rack, remain in the hall while they work, and escort them back to the guard.</li>
+          <li>You can pause an active escort anytime by bringing the guest to the lounge (e.g., to handle a Service Desk ticket or UPS drill) and resume the escort later.</li>
+          <li><strong>Surprise VIP Audit (Level 5+):</strong> Guaranteed at ~30s on Level 5, then randomly (40% / level) on Levels 6–30. Collect the VIP from the lounge and escort them to the target rack, where the auditor inspects the rack step by step — you can also pause a VIP escort in the lounge (<strong>Pause</strong>) if you need to fix a fault first. A flawless rack (door locked, trunk fiber, A+B+LAN, all customer hardware mounted, no overload or short circuit) awards a big bonus (plus a fast-pickup bonus), while a faulty device, smoking rack in the hall, tripped feed breaker, or auditor walkout (after 80s) incurs a heavy point penalty. After inspection, escort the VIP back to the lounge exit.</li>
+          <li><strong>Level 30 Finale — CEO Grand Inspection:</strong> Once all 24 racks and Level 30 devices are online, the CEO arrives in the lounge. Greet him there to trigger an autonomous, rack-by-rack inspection across all 24 cabinets (10s per rack). Keep every rack healthy and smoke-free throughout the tour to earn a massive <strong>+10,000 pts</strong> flawless-audit bonus!</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>8. Lounge Buffs, Characters, Grand Finale &amp; High Scores</h2>
+        <ul>
+          <li>The lounge <strong>LaFvia espresso bar</strong> grants a 2-minute boost (+50% walking speed + bonus points): during the 1st minute, the <strong>Coffee Power</strong> quick-rack button unlocks in rack view (auto-mounts compatible devices into free U slots + connects A+B+LAN in one tap!), while the 2nd minute keeps +50% speed — followed by mandatory restroom urgency before re-entering halls or the loading dock. Drinking <strong>3+ cups in the same level</strong> causes coffee jitters that can drop devices off your ESD cart (counter resets each level)!</li>
+          <li>The lounge features two unisex WCs (green = vacant, red = occupied), a spring water cooler, and the clickable <strong>UDC Heroes of Labor</strong> wall plaque on the north wall. Visitors also use the WCs mid-install and while waiting in the lounge — barging into an occupied WC angers the guest and incurs a point penalty!</li>
+          <li>Open <strong>Character &amp; Wardrobe</strong> in Settings to customize your character (Standard Vest, UDC Vest, Belly Dancer) or switch to standalone characters (Tiger, Hacker, Pedro, Troll, Samurai).</li>
+          <li>Passing levels awards base points, a steep time bonus, a <strong>Flawless Shift</strong> bonus (0 penalties on the level), and a <strong>+30% Pure Manual</strong> bonus if you use 5 or fewer shortcuts on the level (manual pickups and escorts also grant extra bonuses). Serious mistakes can also drop your score below zero. Completing all 30 levels unlocks the <strong>Grand Finale</strong> (per-rack L1–L30 power &amp; device curves plus 42U inspection of all 24 racks), <strong>∞ Endless On-Call Shift</strong> (with its own survival counter &amp; personal best; campaign score locked), and <strong>🔥 Hardcore Mode (NG+)</strong> (no shortcuts, stricter 13s / 55s timers, bigger speed bonuses, and a <code>🔥HC</code> badge on the Top 10 leaderboard). Open <strong>UDC Career Stats</strong> in Settings anytime to view your full career log (distance walked, espressos, WC visits, peak power, phishing caught, RMA repairs, and best flawless streak). Scores are submitted by default to the global <strong>Apple Game Center Top 10</strong> leaderboard (plus <strong>6 Game Center Achievements</strong>, game version, and date), and you can also switch to the local Top 10 board anytime.</li>
+        </ul>
+      </article>
+
+      <article class="section-card">
+        <h2>9. Hardware Faults (PSU Short Circuit) &amp; RMA Workbench (Level 4+)</h2>
+        <ul>
+          <li>From Level 4 onward, an online ICT device can randomly suffer a PSU short circuit (probability scales naturally as halls fill up; never strikes a regular visitor's target rack, but can strike a VIP auditor's target rack).</li>
+          <li>When a PSU pops, the rack flashes with <strong>electric sparks</strong>, keeps smoking continuously, and trips either the rack's <strong>Feed A or Feed B breaker</strong>. If a second device trips the other feed before the first breaker is reset (double fault), the entire rack goes dark with angry outage tickets.</li>
+          <li><strong>Repair Flow:</strong> Unmount the faulty device onto the <strong>ESD push cart</strong> (smoke stops immediately; marked <code>🔥 FAULTY</code> in cart list), reset the tripped Feed A/B breaker, and bring the unit to the loading dock <strong>RMA workbench</strong>.</li>
+          <li><strong>Spare PSU Swap &amp; Remount:</strong> A replacement PSU parcel arrives on the dock shortly after (8–14s) — a <strong>2000W server PSU</strong> for servers/GPU/storage or a <strong>450W compact network PSU</strong> for switches/firewalls/routers. Unbox it, carry the spare PSU to the RMA bench to install it, load the repaired device onto the push cart, remount it into a compatible rack, and reconnect <strong>A + B + LAN</strong> — each step awards bonus points! Avoid escorting visitors or a VIP auditor into a hall with a smoking rack, and fix it before the patrolling Security Officer spots it (point penalties!).</li>
+          <li><strong>Late-Game Special Events (Level 20+):</strong> From Level 20 onward, GPU racks can trigger a <strong>CDU Liquid Cooling Thermal Alert</strong> (bleed and reset the loop in Rack Detail), from Level 23 onward a <strong>Surprise Grid Blackout</strong> can strike (facility lights dim to emergency backup for 5s — reset the feed in the UPS room), and from Level 25 onward a <strong>Hot-Swap Hardware Upgrade</strong> can request decommissioning an aging unit at the RMA bench and mounting its replacement.</li>
+        </ul>
+      </article>
+
+      <div class="contact-box">
+        <h2>📬 Support &amp; Feedback (English)</h2>
+        <p style="margin:0;">
+          If you run into any issue, have a suggestion, or need help with UDC — Ultimate Data Center, please open a support ticket on GitHub:
+          <a href="https://github.com/treefallsforest/udc-support/issues" target="_blank" rel="noopener">GitHub Support Issues →</a><br>
+          <span style="color:#94a3b8;font-size:13px;">Direct support email is also available inside the app (Settings → Manual → Privacy). Please include your device model, iOS version, and game version (Settings → Version Info).</span>
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      UDC — Ultimate Data Center • <a href="privacy.html">Tietosuojaseloste / Privacy Policy</a> • <a href="https://github.com/treefallsforest/udc-support/issues" target="_blank" rel="noopener">Support Issues</a>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(mode) {
+      const fi = document.getElementById('sec-fi');
+      const en = document.getElementById('sec-en');
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      if (mode === 'fi') {
+        fi.classList.remove('hidden');
+        en.classList.add('hidden');
+        document.getElementById('btn-fi').classList.add('active');
+      } else if (mode === 'en') {
+        fi.classList.add('hidden');
+        en.classList.remove('hidden');
+        document.getElementById('btn-en').classList.add('active');
+      } else {
+        fi.classList.remove('hidden');
+        en.classList.remove('hidden');
+        document.getElementById('btn-both').classList.add('active');
+      }
+    }
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'fi' || q === 'en') setLang(q);
+  </script>
+</body>
+</html>

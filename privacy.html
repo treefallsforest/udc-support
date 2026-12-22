@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UDC — Ultimate Data Center | Privacy Policy / Tietosuojaseloste</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --border: rgba(52, 211, 153, 0.28);
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #102029 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 28px 18px 72px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-links a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      margin-right: 14px;
+    }
+    .nav-links a:hover { text-decoration: underline; }
+    .lang-bar { display: flex; gap: 6px; }
+    .lang-btn {
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 4.5vw, 31px);
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .lang-section { margin-top: 24px; }
+    .lang-heading {
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.24);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      color: #ffffff;
+    }
+    .card p {
+      margin: 0;
+      color: #d6e0ee;
+      font-size: 14.5px;
+    }
+    a { color: var(--cyan); }
+    .hidden { display: none; }
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <nav class="nav-links">
+        <a href="index.html">← UDC</a>
+        <a href="support.html">Tuki &amp; Peliopas / Support &amp; Manual</a>
+      </nav>
+      <div class="lang-bar" role="group" aria-label="Language selector">
+        <button class="lang-btn active" id="btn-both" onclick="setLang('both')">🌐 FI + EN</button>
+        <button class="lang-btn" id="btn-fi" onclick="setLang('fi')">🇫🇮 Suomi</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
+      </div>
+    </div>
+
+    <header>
+      <span class="pill">UDC — Ultimate Data Center • Päivitetty / Updated: 14.12.2026</span>
+      <h1>Tietosuojaseloste / Privacy Policy</h1>
+      <p class="lead">
+        Sovellus / Application: <strong>UDC — Ultimate Data Center</strong> (iOS)
+      </p>
+    </header>
+
+    <!-- FINNISH PRIVACY POLICY -->
+    <section id="sec-fi" class="lang-section" lang="fi">
+      <h2 class="lang-heading">🇫🇮 Tietosuojaseloste (Suomi)</h2>
+
+      <article class="card">
+        <h2>1. Tietojen kerääminen ja käyttö</h2>
+        <p>
+          UDC (Ultimate Data Center) ei kerää, tallenna eikä välitä käyttäjien henkilötietoja tai käyttöanalytiikkaa kehittäjän omille palvelimille.
+          Kaikki pelin eteneminen, paikallinen High Score -tulostaulukko (mukaan lukien pelaajan mahdollisesti syöttämä vapaaehtoinen nimimerkki) sekä kieli-, ääni- ja hahmoasetukset tallennetaan ainoastaan paikallisesti omalle laitteellesi.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>2. Apple Game Center (valinnainen)</h2>
+        <p>
+          Mikäli globaali Apple Game Center -tuloslista on käytössä peliversiossa ja pelaaja on kirjautunut Apple Game Centeriin omalla Apple-tilillään, pelin pistemäärä voidaan lähettää Applen Game Center -tuloslistalle. Game Centerin käyttö on täysin vapaaehtoista: pelaaja voi milloin tahansa kieltäytyä Game Centeristä tai poistaa sen käytöstä iOS-laitteen asetuksista, jolloin peli toimii täysin normaalisti paikallisella tulostaulukolla. Applen Game Center -palvelua koskee Applen oma tietosuojakäytäntö.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>3. Kolmannen osapuolen mainokset ja seuranta</h2>
+        <p>
+          Peli ei sisällä kolmannen osapuolen mainosverkkoja, seurantapikseleitä eikä analytiikkatyökaluja, jotka seuraisivat käyttäjää sovelluksen sisällä tai sovellusten välillä.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>4. Tietojen säilyttäminen ja poistaminen</h2>
+        <p>
+          Koska emme kerää henkilötietoja omille palvelimillemme, käyttäjätietoja ei säilytetä ulkopuolisissa järjestelmissä. Voit poistaa kaikki laitteellesi paikallisesti tallennetut pelitiedot milloin tahansa poistamalla sovelluksen laitteeltasi.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>5. Yhteystiedot</h2>
+        <p>
+          Jos sinulla on kysyttävää tästä tietosuojaselosteesta, voit ottaa yhteyttä tukisivumme kautta:
+          <a href="https://github.com/treefallsforest/udc-support/issues" target="_blank" rel="noopener">GitHub Support Issues</a>. Suora sähköpostiosoite löytyy lisäksi sovelluksen sisältä (Asetukset → Tietosuojaseloste).
+        </p>
+      </article>
+    </section>
+
+    <!-- ENGLISH PRIVACY POLICY -->
+    <section id="sec-en" class="lang-section" lang="en">
+      <h2 class="lang-heading">🇬🇧 Privacy Policy (English)</h2>
+
+      <article class="card">
+        <h2>1. Data Collection and Use</h2>
+        <p>
+          UDC (Ultimate Data Center) does not collect, store, or transmit any personal user data or usage analytics to developer-operated servers.
+          All game progress, the local High Score leaderboard (including any optional player callsign entered), and language, audio, and character settings are stored exclusively locally on your own device.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>2. Apple Game Center (Optional)</h2>
+        <p>
+          If the global Apple Game Center leaderboard is enabled in a release and the player is signed in to Apple Game Center with their Apple Account, game scores may be submitted to Apple's Game Center leaderboard. Game Center is completely optional: players may decline or disable Game Center at any time in iOS Settings, and the game will continue to work normally with the local leaderboard. Apple's Game Center service is governed by Apple's own Privacy Policy.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>3. Third-Party Advertising &amp; Tracking</h2>
+        <p>
+          The game contains no third-party advertising networks, tracking SDKs, or analytics tools that track users within the app or across other apps and websites.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>4. Data Retention and Deletion</h2>
+        <p>
+          Because we do not collect personal data on external servers, no user information is retained by us. You can delete all locally saved game data at any time by uninstalling the application from your device.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>5. Contact Information</h2>
+        <p>
+          If you have any questions regarding this Privacy Policy, please contact us via our support page:
+          <a href="https://github.com/treefallsforest/udc-support/issues" target="_blank" rel="noopener">GitHub Support Issues</a>. A direct email address is also listed inside the app (Settings → Privacy Policy).
+        </p>
+      </article>
+    </section>
+
+    <footer>
+      UDC — Ultimate Data Center • <a href="support.html">Tuki &amp; Peliopas / Support &amp; Manual</a> • <a href="https://github.com/treefallsforest/udc-support/issues" target="_blank" rel="noopener">Support Issues</a>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(mode) {
+      const fi = document.getElementById('sec-fi');
+      const en = document.getElementById('sec-en');
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      if (mode === 'fi') {
+        fi.classList.remove('hidden');
+        en.classList.add('hidden');
+        document.getElementById('btn-fi').classList.add('active');
+      } else if (mode === 'en') {
+        fi.classList.add('hidden');
+        en.classList.remove('hidden');
+        document.getElementById('btn-en').classList.add('active');
+      } else {
+        fi.classList.remove('hidden');
+        en.classList.remove('hidden');
+        document.getElementById('btn-both').classList.add('active');
+      }
+    }
+    const q = new URLSearchParams(window.location.search).get('lang');
+    if (q === 'fi' || q === 'en') setLang(q);
+  </script>
+</body>
+</html>
